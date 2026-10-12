@@ -111,6 +111,17 @@ class PublicationController extends VoyagerBaseController
     }
 
     /**
+     * Called by Voyager's destroy(). Files live in S3 (stored as full URLs),
+     * so they are kept as backup: only translations are removed.
+     */
+    protected function cleanup($dataType, $data)
+    {
+        if (is_bread_translatable($data)) {
+            $data->deleteAttributeTranslations($data->getTranslatableAttributes());
+        }
+    }
+
+    /**
      * Validate the incoming request.
      */
     protected function validateData(Request $request): array
